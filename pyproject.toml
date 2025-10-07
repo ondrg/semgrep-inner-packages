@@ -1,0 +1,25 @@
+[project]
+name = "package-outer"
+dynamic = ["version"]
+description = "Outer package"
+requires-python = "==3.13.*"
+dependencies = [
+    "package-inner",
+]
+
+[dependency-groups]
+inner = [
+    "package-inner"
+]
+
+[tool.uv.sources]
+package-inner = { workspace = true }
+
+[tool.uv.workspace]
+members = ["inner"]
+
+[tool.setuptools.dynamic]
+version = { file = "./VERSION" }
+
+[tool.uv]
+default-groups = ["inner"]

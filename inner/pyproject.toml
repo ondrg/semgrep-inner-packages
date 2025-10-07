@@ -1,0 +1,11 @@
+[project]
+name = "package-inner"
+dynamic = ["version"]
+description = "Inner package"
+requires-python = "==3.13.*"
+dependencies = [
+    "httpx",
+]
+
+[tool.setuptools.dynamic]
+version = { file = "./VERSION" }
