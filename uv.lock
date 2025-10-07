@@ -78,6 +78,7 @@ wheels = [
 
 [[package]]
 name = "package-inner"
+version = "0.0.1"
 source = { editable = "inner" }
 dependencies = [
     { name = "httpx" },
